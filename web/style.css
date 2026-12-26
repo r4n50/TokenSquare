@@ -1,0 +1,76 @@
+:root {
+  font-family: system-ui, sans-serif;
+  color: #242f38;
+  background: #f3f5f4;
+  line-height: 1.5;
+  --ink: #12362f;
+  --action: #185e4d;
+  --line: #d7e1dc;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { margin: 0; }
+.masthead {
+  background: var(--ink);
+  color: white;
+  padding: 1.5rem max(1.25rem, calc((100% - 1150px) / 2));
+}
+.masthead, .section-head, .wallet, .account, .actions, .pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: .75rem;
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 1.8rem; letter-spacing: -.035em; }
+h2 { font-size: 1.25rem; }
+h3 { font-size: 1.05rem; }
+.masthead p, .wallet span { color: #d4e8df; }
+.wallet span, code { overflow-wrap: anywhere; }
+.wallet button { background: white; color: var(--ink); }
+main { max-width: 1190px; margin: auto; padding: 1.25rem; }
+.account { justify-content: flex-start; margin-bottom: 1rem; gap: 1.5rem; }
+.layout { display: grid; grid-template-columns: minmax(0, 2fr) minmax(16rem, 1fr); align-items: start; gap: 1rem; }
+aside { display: grid; gap: 1rem; }
+.panel, dialog { background: white; border: 1px solid var(--line); border-radius: .8rem; padding: 1.25rem; min-width: 0; }
+.offer { border-top: 1px solid var(--line); padding-block: 1rem; }
+.state { color: #174436; background: #e8f3ee; border-radius: .3rem; padding: .18rem .55rem; }
+.seller, .hint, #market-status { color: #4a5d58; font-size: .9rem; }
+#market-status { margin-block: .7rem; }
+dl { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin-block: .65rem; }
+dt { font-size: .82rem; color: #4a5d58; }
+dd { margin: 0; overflow-wrap: anywhere; }
+form { display: grid; gap: .65rem; margin-top: .75rem; }
+label { display: grid; gap: .2rem; }
+input, select, button { font: inherit; border-radius: .4rem; padding: .45rem .65rem; min-width: 0; }
+input, select { width: 100%; color: inherit; background: white; border: 1px solid #8a9e96; }
+button { border: 1px solid transparent; background: var(--action); color: white; cursor: pointer; }
+button.secondary { background: #f1f6f3; color: var(--ink); border-color: var(--line); }
+button:disabled { opacity: .58; cursor: default; }
+:focus-visible { outline: 3px solid #147faa; outline-offset: 3px; }
+.actions { justify-content: flex-start; }
+.pagination { border-top: 1px solid var(--line); padding-top: .8rem; }
+.activity { margin-top: 1rem; }
+.activity h2 { margin-bottom: .35rem; }
+dialog { width: min(94vw, 37rem); color: inherit; }
+dialog p, dialog .actions { margin-top: .75rem; white-space: pre-line; overflow-wrap: anywhere; }
+dialog::backdrop { background: #0c2621a8; }
+#review-error { color: #8d2925; }
+@media (max-width: 790px) {
+  .layout { grid-template-columns: 1fr; }
+  aside { grid-row: 1; }
+}
+
+.activity { margin: 0 0 1rem; }
+/* Stato e valori leggibili anche durante la dimostrazione. */
+.account strong { font-variant-numeric: tabular-nums; color: var(--action); }
+.account span { min-width: 0; overflow-wrap: anywhere; }
+.activity { border-left: 4px solid var(--action); }
+.activity h2 { font-size: 1rem; }
+#hash { font-size: .79rem; }
+.offer { padding-block: 1.15rem; }
+.offer dd { font-weight: 600; }
+.offer dt { color: #435c55; }
+button:enabled:hover { box-shadow: 0 0 0 2px #75b8a4; }
+dialog { max-height: 90vh; }
