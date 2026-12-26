@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>TokenSquare</title>
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <div><h1>TokenSquare</h1><p>Mercato di titoli simulati</p></div>
+    <div class="wallet">
+      <button id="connect" type="button">Collega wallet</button>
+      <button id="network" type="button" hidden>Seleziona rete locale</button>
+      <span id="wallet" role="status">Wallet scollegato</span>
+    </div>
+  </header>
+
+  <main>
+    <p id="startup" role="status">Connessione alla rete locale…</p>
+    <section id="workspace" hidden>
+      <div class="account">
+        <span>Titoli <strong id="tit-balance">—</strong></span>
+        <span>Crediti <strong id="crd-balance">—</strong></span>
+      </div>
+      <section class="panel activity" aria-labelledby="activity-title">
+        <h2 id="activity-title">Ultima operazione</h2>
+        <p id="operation" role="status" tabindex="-1">Nessuna operazione avviata.</p>
+        <code id="hash"></code>
+      </section>
+      <div class="layout">
+        <section class="market panel" aria-labelledby="market-title">
+          <div class="section-head">
+            <h2 id="market-title">Offerte</h2>
+            <button type="button" id="refresh" class="secondary">Aggiorna</button>
+          </div>
+          <p id="market-status" role="status"></p>
+          <div id="offers"></div>
+          <nav aria-label="Pagine delle offerte" class="pagination">
+            <button type="button" id="previous" class="secondary" disabled>Indietro</button>
+            <span id="page"></span>
+            <button type="button" id="next" class="secondary" disabled>Avanti</button>
+          </nav>
+        </section>
+
+        <aside>
+          <section class="panel" aria-labelledby="publish-title">
+            <h2 id="publish-title">Pubblica un lotto</h2>
+            <form id="publish">
+              <label>Modalità
+                <select id="mode">
+                  <option value="escrow">Con deposito</option>
+                  <option value="open">Senza deposito</option>
+                </select>
+              </label>
+              <p class="hint" id="mode-info"></p>
+              <label>Quantità (TIT)
+                <input id="quantity" inputmode="decimal" required placeholder="10">
+              </label>
+              <label>Prezzo unitario (CRD)
+                <input id="price" inputmode="decimal" required placeholder="20">
+              </label>
+              <label>Scadenza (ora locale)
+                <input id="deadline" type="datetime-local" required>
+              </label>
+              <p>Totale <strong id="total">—</strong></p>
+              <button type="submit" id="prepare-publish">Rivedi pubblicazione</button>
+            </form>
+          </section>
+
+          <section class="panel" id="distribution-panel" hidden>
+            <h2>Distribuisci token</h2>
+            <form id="distribution">
+              <label>Destinatario
+                <input id="recipient" list="participants" required placeholder="0x…" autocomplete="off">
+                <datalist id="participants"></datalist>
+              </label>
+              <label>Token <select id="token"><option value="titles">TIT</option><option value="credits">CRD</option></select></label>
+              <label>Quantità <input id="amount" inputmode="decimal" required></label>
+              <button type="submit" id="prepare-distribution">Rivedi trasferimento</button>
+            </form>
+          </section>
+        </aside>
+      </div>
+    </section>
+  </main>
+
+  <template id="offer-template">
+    <article class="offer">
+      <div class="section-head"><h3 data-field="id"></h3><span class="state" data-field="state"></span></div>
+      <p class="seller">Venditore <code data-field="seller"></code></p>
+      <dl>
+        <div><dt>Modalità</dt><dd data-field="mode"></dd></div>
+        <div><dt>Quantità</dt><dd data-field="quantity"></dd></div>
+        <div><dt>Prezzo unitario</dt><dd data-field="price"></dd></div>
+        <div><dt>Totale</dt><dd data-field="total"></dd></div>
+        <div><dt>Scadenza</dt><dd data-field="deadline"></dd></div>
+      </dl>
+      <div class="actions"></div>
+    </article>
+  </template>
+
+  <dialog id="review" aria-labelledby="review-title">
+    <h2 id="review-title"></h2>
+    <p id="review-details"></p>
+    <p id="review-gas" role="status"></p>
+    <p id="review-error" role="alert"></p>
+    <div class="actions">
+      <button id="review-cancel" class="secondary" type="button">Chiudi</button>
+      <button id="review-sign" type="button" disabled>Firma nel wallet</button>
+    </div>
+  </dialog>
+</body>
+</html>
